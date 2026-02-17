@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mythical SMP Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Orbitron', sans-serif;
+    color: white;
+    background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #1a0033);
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+    min-height: 100vh;
+    text-align: center;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    padding: 40px 20px;
+}
+
+h1 {
+    font-size: 60px;
+    margin-bottom: 10px;
+    color: #c084ff;
+    text-shadow: 0 0 25px rgba(192,132,255,0.9);
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #a855f7; }
+    to { text-shadow: 0 0 30px #e879f9; }
+}
+
+.subtitle {
+    color: #ccc;
+    margin-bottom: 25px;
+}
+
+.discord-btn {
+    display: inline-block;
+    margin-bottom: 40px;
+    padding: 14px 30px;
+    background: linear-gradient(45deg, #5865F2, #7289da);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 0 20px rgba(88,101,242,0.6);
+}
+
+.discord-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 35px rgba(88,101,242,1);
+}
+
+.store {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.product {
+    backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 25px;
+    transition: 0.4s;
+}
+
+.product:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 35px rgba(168,85,247,0.8);
+}
+
+.product h2 {
+    margin-bottom: 10px;
+    font-size: 24px;
+    color: #e879f9;
+}
+
+.price {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    margin-bottom: 15px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+button {
+    background: linear-gradient(45deg, #a855f7, #d946ef);
+    border: none;
+    padding: 10px 25px;
+    border-radius: 50px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(168,85,247,0.6);
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(217,70,239,1);
+}
+
+footer {
+    margin-top: 60px;
+    font-size: 13px;
+    color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Mythical SMP</h1>
+<p class="subtitle">Unlock powerful ranks & exclusive rewards</p>
+
+<a class="discord-btn" href="https://discord.gg/mTKfEZDM" target="_blank">
+Join Our Discord
+</a>
+
+<div class="store">
+
+<div class="product">
+<h2>Mythical Rank</h2>
+<p class="price">£15</p>
+<input id="user1" placeholder="Minecraft Username">
+<button onclick="buy('PASTE_STRIPE_LINK_HERE', 'user1')">Purchase</button>
+</div>
+
+<div class="product">
+<h2>OG Rank</h2>
+<p class="price">£20</p>
+<input id="user2" placeholder="Minecraft Username">
+<button onclick="buy('PASTE_STRIPE_LINK_HERE', 'user2')">Purchase</button>
+</div>
+
+<div class="product">
+<h2>Custom Rank</h2>
+<p class="price">£10</p>
+<input id="user3" placeholder="Minecraft Username">
+<button onclick="buy('PASTE_STRIPE_LINK_HERE', 'user3')">Purchase</button>
+</div>
+
+<div class="product">
+<h2>VIP Rank</h2>
+<p class="price">£5</p>
+<input id="user4" placeholder="Minecraft Username">
+<button onclick="buy('PASTE_STRIPE_LINK_HERE', 'user4')">Purchase</button>
+</div>
+
+<div class="product">
+<h2>Jugg Kit (One-Time)</h2>
+<p class="price">£5</p>
+<input id="user5" placeholder="Minecraft Username">
+<button onclick="buy('PASTE_STRIPE_LINK_HERE', 'user5')">Purchase</button>
+</div>
+
+</div>
+
+<footer>
+© 2026 Mythical SMP. Not affiliated with Mojang.
+</footer>
+
+</div>
+
+<script>
+function buy(link, inputId) {
+    var username = document.getElementById(inputId).value;
+
+    if(username === "") {
+        alert("Please enter your Minecraft username.");
+        return;
+    }
+
+    window.location.href = link;
+}
+</script>
+
+</body>
+</html>
+
